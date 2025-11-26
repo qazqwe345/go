@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <title>南投山林圍棋修行道場</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="南投山林圍棋修行道場｜隱身深山的圍棋學習空間，在寧靜山林中專心對局、沉澱心靈。">
+    <style>
+        :root {
+            --primary: #1f2933;
+            --accent: #d4a15f;
+            --bg: #f5f5f5;
+            --text: #111827;
+            --light: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        a { text-decoration: none; color: inherit; }
+        header {
+            position: sticky; top: 0; z-index: 999;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            color: var(--light);
+        }
+        .nav {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.6rem 1.2rem;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 0.45rem;
+            font-weight: 700; font-size: 1.15rem; letter-spacing: 0.08em;
+        }
+        .logo-symbol {
+            width: 26px; height: 26px; border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #d4d4d4);
+            box-shadow: 0 0 0 2px #111827, 0 2px 5px rgba(0,0,0,0.5);
+        }
+        nav ul { list-style: none; display: flex; gap: 1.2rem; font-size: 0.95rem; }
+        nav li a {
+            padding: 0.3rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        nav li a:hover {
+            border-color: var(--accent);
+            color: #facc6b;
+        }
+        .hero {
+            background: radial-gradient(circle at top, #e5e7eb 0, #d4a15f22 35%, #f5f5f5 70%);
+            padding: 2.8rem 1.2rem 2.4rem;
+        }
+        .hero-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 2.2rem; align-items: center;
+        }
+        .hero-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.6rem; }
+        .hero-subtitle { font-size: 1rem; color: #4b5563; margin-bottom: 1rem; }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+        .tag {
+            font-size: 0.8rem; border-radius: 999px;
+            padding: 0.15rem 0.7rem;
+            background: #111827; color: #e5e7eb; border: 1px solid #374151;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+        .btn-primary {
+            background: var(--accent); color: #111827;
+            padding: 0.6rem 1.2rem; border-radius: 999px;
+            font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+        }
+        .btn-ghost {
+            background: transparent; color: #111827;
+            border-radius: 999px; border: 1px solid #9ca3af;
+            padding: 0.5rem 1.1rem; font-size: 0.9rem; cursor: pointer;
+            transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+        }
+        .btn-ghost:hover {
+            background: #111827; color: #f9fafb; border-color: #111827;
+        }
+        .hero-note { margin-top: 0.8rem; font-size: 0.85rem; color: #6b7280; }
+        .board-card {
+            background: #fdfdfc; border-radius: 18px; padding: 1.1rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+            border: 1px solid #e5e7eb;
+        }
+        .board-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .board {
+            position: relative;
+            background: #d4a15f;
+            border-radius: 12px;
+            aspect-ratio: 1 / 1;
+            box-shadow: inset 0 0 0 1px #854d0e;
+            overflow: hidden;
+        }
+        .board-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .board-line {
+            stroke: #78350f;
+            stroke-width: 0.7;
+            stroke-linecap: round;
+        }
+        .board-border {
+            fill: none;
+            stroke: #78350f;
+            stroke-width: 0.9;
+        }
+        .stone-black {
+            fill: #020617;
+        }
+        .stone-white {
+            fill: #f9fafb;
+            stroke: #d4d4d4;
+            stroke-width: 0.5;
+        }
+        .board-caption { margin-top: 0.5rem; font-size: 0.85rem; color: #4b5563; }
+        main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.2rem 3rem; }
+        section { margin-bottom: 2.5rem; }
+        section h2 {
+            font-size: 1.4rem; margin-bottom: 0.8rem;
+            border-left: 4px solid var(--accent); padding-left: 0.6rem;
+        }
+        .section-intro { font-size: 0.95rem; color: #4b5563; margin-bottom: 1.2rem; }
+        .two-col {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 1.4rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+        }
+        .card {
+            background: var(--light); border-radius: 14px; padding: 1rem;
+            border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+        .card p { font-size: 0.9rem; color: #4b5563; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+        .badge {
+            font-size: 0.78rem; padding: 0.1rem 0.6rem;
+            border-radius: 999px; border: 1px solid #e5e7eb; background: #f9fafb;
+        }
+        .table-wrapper { overflow-x: auto; }
+        table {
+            width: 100%; border-collapse: collapse; font-size: 0.9rem;
+            background: var(--light); border-radius: 14px; overflow: hidden;
+        }
+        thead { background: #111827; color: #f9fafb; }
+        th, td {
+            padding: 0.6rem 0.7rem; border-bottom: 1px solid #e5e7eb; text-align: left;
+        }
+        tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) { background: #f9fafb; }
+        .teacher-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+        .teacher-name { font-weight: 700; margin-bottom: 0.2rem; }
+        .teacher-rank { font-size: 0.85rem; color: #6b7280; margin-bottom: 0.4rem; }
+        .teacher-desc { font-size: 0.9rem; color: #4b5563; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 1.4rem;
+        }
+        .contact-info p { font-size: 0.9rem; margin-bottom: 0.4rem; }
+        .contact-info strong { display: inline-block; width: 4em; }
+        .note { font-size: 0.8rem; color: #6b7280; margin-top: 0.4rem; }
+        form {
+            background: var(--light); border-radius: 14px; padding: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+        label { font-size: 0.85rem; display: block; margin-bottom: 0.2rem; }
+        input, select, textarea {
+            width: 100%; padding: 0.45rem 0.55rem;
+            border-radius: 8px; border: 1px solid #d1d5db;
+            font-size: 0.88rem; font-family: inherit; margin-bottom: 0.7rem;
+        }
+        textarea { resize: vertical; min-height: 80px; }
+        footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 1rem 1.2rem 1.8rem;
+            font-size: 0.8rem; color: #6b7280;
+            background: #f9fafb;
+        }
+        .footer-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.8rem;
+        }
+        @media (max-width: 800px) {
+            .hero-inner, .two-col, .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            nav ul { display: none; }
+            .hero { padding-top: 1.4rem; }
+            .hero-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <div class="logo">
+            <div class="logo-symbol"></div>
+            <span>南投山林圍棋修行道場</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">道場介紹</a></li>
+                <li><a href="#courses">課程</a></li>
+                <li><a href="#teachers">師資</a></li>
+                <li><a href="#schedule">時間費用</a></li>
+                <li><a href="#contact">報名聯絡</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <h1 class="hero-title">走進南投山林，在一盤棋裡練心修行。</h1>
+            <p class="hero-subtitle">
+                南投山林圍棋修行道場，遠離城市喧囂，隱身深山之中。  
+                在雲霧與鳥鳴相伴的環境裡，下每一手棋都像一場內心的對話，  
+                專注、沉澱、思考，讓棋力與心境一起成長。
+            </p>
+
+            <div class="hero-tags">
+                <span class="tag">南投深山棋道修行</span>
+                <span class="tag">遠離塵囂專心對局</span>
+                <span class="tag">靜心思考與自我對話</span>
+                <span class="tag">短期棋道山中營</span>
+            </div>
+
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                    預約山中體驗課
+                </button>
+                <button class="btn-ghost" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+                    查看課程與費用
+                </button>
+            </div>
+            <p class="hero-note">＊體驗課需事先預約，將提供上山路線與接駁說明。</p>
+        </div>
+
+        <div class="board-card">
+            <div class="board-title">今日山中題目：在寂靜中讀一手棋。</div>
+            <div class="board">
+                <!-- 用 SVG 畫 9x9 棋盤與棋子，保證線與棋子精準對齊交叉點 -->
+                <svg class="board-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+                    <!-- 內框 -->
+                    <rect x="10" y="10" width="80" height="80" class="board-border" />
+                    <!-- 橫線 9 條 -->
+                    <!-- y = 10,20,...,90 -->
+                    <!-- 直線 9 條 -->
+                    <!-- x = 10,20,...,90 -->
+                    <!-- 橫線 -->
+                    <g>
+                        <line x1="10" y1="10" x2="90" y2="10" class="board-line" />
+                        <line x1="10" y1="20" x2="90" y2="20" class="board-line" />
+                        <line x1="10" y1="30" x2="90" y2="30" class="board-line" />
+                        <line x1="10" y1="40" x2="90" y2="40" class="board-line" />
+                        <line x1="10" y1="50" x2="90" y2="50" class="board-line" />
+                        <line x1="10" y1="60" x2="90" y2="60" class="board-line" />
+                        <line x1="10" y1="70" x2="90" y2="70" class="board-line" />
+                        <line x1="10" y1="80" x2="90" y2="80" class="board-line" />
+                        <line x1="10" y1="90" x2="90" y2="90" class="board-line" />
+                    </g>
+                    <!-- 直線 -->
+                    <g>
+                        <line x1="10" y1="10" x2="10" y2="90" class="board-line" />
+                        <line x1="20" y1="10" x2="20" y2="90" class="board-line" />
+                        <line x1="30" y1="10" x2="30" y2="90" class="board-line" />
+                        <line x1="40" y1="10" x2="40" y2="90" class="board-line" />
+                        <line x1="50" y1="10" x2="50" y2="90" class="board-line" />
+                        <line x1="60" y1="10" x2="60" y2="90" class="board-line" />
+                        <line x1="70" y1="10" x2="70" y2="90" class="board-line" />
+                        <line x1="80" y1="10" x2="80" y2="90" class="board-line" />
+                        <line x1="90" y1="10" x2="90" y2="90" class="board-line" />
+                    </g>
+
+                    <!-- 棋子：全部精準落在線的交叉點 -->
+                    <!-- 例如 (30,30)、(50,30)、(40,50)、(60,60)、(30,70) -->
+                    <circle cx="30" cy="30" r="3.4" class="stone-black" />
+                    <circle cx="50" cy="30" r="3.4" class="stone-white" />
+                    <circle cx="40" cy="50" r="3.4" class="stone-black" />
+                    <circle cx="60" cy="60" r="3.4" class="stone-white" />
+                    <circle cx="30" cy="70" r="3.4" class="stone-black" />
+                </svg>
+            </div>
+            <div class="board-caption">在山林的靜默裡，慢慢讀局面，也讀自己的心。</div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <!-- 道場介紹 -->
+    <section id="about">
+        <h2>道場理念與環境</h2>
+        <p class="section-intro">
+            我們相信，圍棋是一種修行。  
+            在南投的山林裡，收訊變弱、步伐變慢，讀秒聲和風吹樹葉的聲音交錯，  
+            下棋不只是爭地，而是學習在複雜局面中保持清明與沉穩。
+        </p>
+        <div class="two-col">
+            <div>
+                <p style="font-size:0.95rem; margin-bottom:0.6rem;">
+                    道場位於南投山區，沿著山路蜿蜒而上，被茶園與杉木森林環繞。  
+                    這裡遠離城市商圈與吵雜車流，是專心讀棋、靜心思考的理想場所。  
+                    場內提供：
+                </p>
+                <ul style="font-size:0.9rem; color:#4b5563; padding-left:1.1rem;">
+                    <li>安靜無干擾的對局空間，窗外就是山景與雲海</li>
+                    <li>適合長時間對局的舒適桌椅與柔和燈光</li>
+                    <li>簡單茶水、熱茶與休息角落，可散步、望山沉澱情緒</li>
+                    <li>道場自建棋譜與死活題庫，可安排山中棋道修行營</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>適合對象</h3>
+                <p>我們的課程規劃依照程度與目標分班：</p>
+                <div class="badge-row">
+                    <span class="badge">想在安靜環境中專心學棋者</span>
+                    <span class="badge">準備段級位與網棋實戰者</span>
+                    <span class="badge">希望透過圍棋練習專注與穩定心情者</span>
+                    <span class="badge">短期棋道山中修行營學員</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 課程 -->
+    <section id="courses">
+        <h2>課程規劃</h2>
+        <p class="section-intro">
+            依程度與目標調整內容，可安排固定每週上山學棋，也可規劃 2–3 日山中集訓。以下為範例，可依實際情況調整。
+        </p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>基礎班｜打好根基</h3>
+                <p>
+                    從規則、基本形、死活題與簡單布局開始，  
+                    讓學員熟悉實戰常見型態，建立穩固的基本功。
+                </p>
+                <div class="badge-row">
+                    <span class="badge">零基礎～初級</span>
+                    <span class="badge">每週上山 1 次</span>
+                    <span class="badge">可親子同行</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>實戰班｜讀秒與全局觀</h3>
+                <p>
+                    著重實戰對局與檢討，訓練讀秒下棋、全局形勢判斷、  
+                    以及如何在時間壓力下維持冷靜與正確判斷。
+                </p>
+                <div class="badge-row">
+                    <span class="badge">約 10～1 級</span>
+                    <span class="badge">棋譜檢討</span>
+                    <span class="badge">心理調整</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>強化班｜段位與網棋實戰</h3>
+                <p>
+                    針對有明確段位目標或常在野狐、OGS 等平台對局的學員，  
+                    分析網棋實戰棋譜，強化布局準備、攻殺、收官與時間管理。
+                </p>
+                <div class="badge-row">
+                    <span class="badge">實力穩定級位者</span>
+                    <span class="badge">野狐棋友適合</span>
+                    <span class="badge">目標段位提升</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>山中修行營（短期）</h3>
+                <p>
+                    2–3 日密集山中棋道營：白天專心對局與題目訓練，  
+                    其餘時間散步、喝茶、談棋，讓身心從城市節奏中暫時抽離。
+                </p>
+                <div class="badge-row">
+                    <span class="badge">小團體預約</span>
+                    <span class="badge">建議 3–6 人</span>
+                    <span class="badge">可客製內容</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 師資介紹 -->
+    <section id="teachers">
+        <h2>師資介紹</h2>
+        <p class="section-intro">
+            道場目前由一位專任講師帶領，採少量學員制，  
+            讓每位學員的棋風與思考習慣都能被仔細觀察與調整。
+        </p>
+
+        <div class="teacher-list">
+            <div class="card">
+                <div class="teacher-name">蔡叡旻 老師</div>
+                <div class="teacher-rank">業餘六段｜野狐九段｜圍棋教學 10 年經驗</div>
+                <p class="teacher-desc">
+                    長年活躍於網棋平台與實體比賽，兼具實戰經驗與教學經驗。  
+                    課堂中重視「思考過程」而非只看結果，會一步一步帶學員說出自己的讀秒與判斷。  
+                    不特別強調華麗手段，而是追求穩健、實在、能在壓力下重複做出的好選擇。  
+                    對於想在野狐等平台提升段位、調整心態與對局習慣的學員，特別有幫助。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 上課時間與費用 -->
+    <section id="schedule">
+        <h2>上課時間與費用</h2>
+        <p class="section-intro">
+            為維持山區安靜與品質，目前採預約制與小量收生。以下為示意，可依實際情況調整。
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>課程類型</th>
+                        <th>說明</th>
+                        <th>時間範例</th>
+                        <th>費用範例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>基礎／實戰班</td>
+                        <td>單次上山學棋，固定每週或隔週</td>
+                        <td>每週六或日，半日（含對局＋檢討）</td>
+                        <td>每次 3 小時，費用依人數與程度另議</td>
+                    </tr>
+                    <tr>
+                        <td>個別指導</td>
+                        <td>一對一或一對二深度檢討與課程規劃</td>
+                        <td>平日預約時段</td>
+                        <td>以時數計費，可包堂或包月</td>
+                    </tr>
+                    <tr>
+                        <td>山中修行營</td>
+                        <td>2–3 日密集棋道課程</td>
+                        <td>連續假日或特定週末</td>
+                        <td>依天數與人數客製方案</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="note">
+            ※ 以上僅為示意，用於網站介紹，可依實際收費與安排調整文字。<br>
+            ※ 因山區交通因素，建議先線上溝通目標與能力，再安排合適時段。
+        </p>
+    </section>
+
+    <!-- 聯絡與報名 -->
+    <section id="contact">
+        <h2>聯絡與報名</h2>
+        <p class="section-intro">
+            如欲上山學棋或規劃山中修行營，歡迎先以訊息簡單自我介紹與說明棋力、目標與方便時間。
+        </p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p><strong>電話</strong> 09xx-xxx-xxx</p>
+                <p><strong>LINE</strong> @yourlined</p>
+                <p><strong>地址</strong> 南投縣○○鄉○○村○○巷 00 號（山區道場，採預約制）</p>
+                <p><strong>Email</strong> go@example.com</p>
+                <p class="note">
+                    山區道路較狹窄，建議先預約再前來，我們會提供導航與停車建議。<br>
+                    一般建議於白天時段上山，以確保行車安全。
+                </p>
+            </div>
+
+            <form>
+                <label for="name">學員姓名／網棋 ID</label>
+                <input id="name" type="text" placeholder="請輸入學員姓名或野狐／其他平台 ID" required>
+
+                <label for="age">學員年齡（可選填）</label>
+                <input id="age" type="number" min="4" max="80" placeholder="例如：18" />
+
+                <label for="level">目前程度</label>
+                <select id="level">
+                    <option>完全初學</option>
+                    <option>約 20～10 級</option>
+                    <option>級位以上，有固定對局習慣</option>
+                    <option>野狐／其他平台固定對局中</option>
+                </select>
+
+                <label for="parent">聯絡人姓名</label>
+                <input id="parent" type="text" placeholder="若為未成年，請填家長姓名">
+
+                <label for="phone">聯絡電話或 LINE ID</label>
+                <input id="phone" type="text" placeholder="09xx-xxx-xxx 或 LINE ID">
+
+                <label for="message">想安排的課程／時間／目標</label>
+                <textarea id="message" placeholder="簡單說明：平日或假日方便時間、目前棋力、希望達成的目標…"></textarea>
+
+                <button type="submit" class="btn-primary" style="margin-top:0.3rem; width:100%;">
+                    送出預約需求（示意）
+                </button>
+                <p class="note">
+                    ※ 此表單為示意，正式版建議改用 Google 表單或其他報名系統，或直接導向 LINE 官方帳號。
+                </p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>© 2025 南投山林圍棋修行道場</div>
+        <div>在山裡下棋，在寧靜中思考。歡迎預約上山修行。</div>
+    </div>
+</footer>
+
+</body>
+</html>
